@@ -1,5 +1,5 @@
 import express from 'express';
-import { Router as RoutingEngine } from './router.js';
+import { Router as RoutingEngine } from './router.ts';
 const app = express();
 app.use(express.json());
 

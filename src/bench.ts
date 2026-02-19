@@ -1,5 +1,5 @@
-import { Router } from './router.js';
-import { writeFileSync } from 'fs';
+import { Router } from './router.ts';
+import { writeFileSync, mkdirSync } from 'fs';
 import { performance } from 'perf_hooks';
 
 type Result = {
@@ -33,7 +33,9 @@ export async function benchmark() {
     results,
   };
 
-  const path = `bench-results-${Date.now()}.json`;
+  const resultsDir = 'results';
+  mkdirSync(resultsDir, { recursive: true });
+  const path = `${resultsDir}/bench-results-${Date.now()}.json`;
   writeFileSync(path, JSON.stringify(out, null, 2));
   console.log(`Benchmark saved to ${path}`);
 }

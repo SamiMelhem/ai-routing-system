@@ -14,9 +14,9 @@ A **dynamic routing engine** that decides, on‑the‑fly, which LLM to invoke f
 ```bash
 # From the workspace root
 cd projects/ai-routing-system
-npm install            # installs @vercel/ai, openrouter, commander, typescript
-npm run build          # compiles TS → dist/
-npm link               # makes `ai-route` available globally (or use npx)
+bun install            # installs @vercel/ai, openrouter, commander, typescript
+bun run build          # compiles TS → dist/
+bun link               # makes `ai-route` available globally (or use bun)
 ```
 
 ## Usage (CLI)

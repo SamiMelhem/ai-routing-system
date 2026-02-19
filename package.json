@@ -1,27 +1,24 @@
 {
   "name": "ai-routing-system",
   "version": "0.1.0",
-  "description": "Dynamic routing engine that selects the cheapest model for simple tasks and powerful models for complex ones, built on Vercel AI SDK + OpenRouter. Includes CLI, benchmark, and a simple UI button.",
-  "main": "dist/router.js",
+  "description": "Dynamic routing engine that selects the cheapest model for simple tasks and powerful models for complex ones, using OpenRouter. Includes CLI, benchmark, and a simple UI.",
+  "main": "src/router.ts",
   "type": "module",
   "scripts": {
-    "build": "bun run tsc",
-    "start": "bun run start",
-    "cli": "bun run cli",
-    "bench": "bun run bench"
-  },
-  "bin": {
-    "ai-route": "./dist/cli.js"
+    "typecheck": "tsc",
+    "start": "bun src/server.ts",
+    "cli": "bun src/cli.ts",
+    "bench": "bun src/cli.ts bench",
+    "bench-ollama": "bun src/cli.ts bench-ollama"
   },
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@vercel/ai": "^1.0.0",
-    "openrouter": "^1.0.0",
     "commander": "^11.0.0",
     "express": "^4.19.2"
   },
   "devDependencies": {
+    "@types/express": "^4.17.21",
     "typescript": "^5.5.0"
   }
 }
